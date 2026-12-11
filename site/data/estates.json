@@ -1,0 +1,215 @@
+[
+ {
+  "id": "e1",
+  "label": "Margaret Hale, NSW, simple estate",
+  "deceased": "Margaret Hale",
+  "date_of_death": "2026-11-02",
+  "state": "NSW",
+  "has_will": true,
+  "claim_as": "executor",
+  "representative": "David Hale",
+  "rep_customer_of": [
+   "cba"
+  ],
+  "solicitor": false,
+  "paying_expenses": true,
+  "not_adns": false,
+  "multiple_claimants": false,
+  "non_english": false,
+  "dispute": false,
+  "holdings": [
+   {
+    "inst": "wbc",
+    "product": "Savings account",
+    "sole": true,
+    "balance": 42300
+   },
+   {
+    "inst": "cba",
+    "product": "Everyday account",
+    "sole": true,
+    "balance": 8900
+   },
+   {
+    "inst": "asuper",
+    "product": "Super account with insurance",
+    "insurance": true
+   },
+   {
+    "inst": "tal",
+    "product": "Life insurance policy"
+   }
+  ]
+ },
+ {
+  "id": "e2",
+  "label": "Peter Nguyen, VIC, large term deposit",
+  "deceased": "Peter Nguyen",
+  "date_of_death": "2026-10-18",
+  "state": "VIC",
+  "has_will": true,
+  "claim_as": "executor",
+  "representative": "Linh Nguyen",
+  "rep_customer_of": [],
+  "solicitor": true,
+  "paying_expenses": false,
+  "not_adns": false,
+  "multiple_claimants": false,
+  "non_english": false,
+  "dispute": false,
+  "holdings": [
+   {
+    "inst": "anz",
+    "product": "Term deposit",
+    "sole": true,
+    "balance": 180000
+   },
+   {
+    "inst": "nab",
+    "product": "Transaction account",
+    "sole": true,
+    "balance": 12000
+   },
+   {
+    "inst": "uni",
+    "product": "Super account"
+   },
+   {
+    "inst": "cfs",
+    "product": "Super account with insurance",
+    "insurance": true
+   }
+  ]
+ },
+ {
+  "id": "e3",
+  "label": "Aroha Wilson, WA, no will",
+  "deceased": "Aroha Wilson",
+  "date_of_death": "2026-11-20",
+  "state": "WA",
+  "has_will": false,
+  "claim_as": "spouse",
+  "representative": "Tane Wilson",
+  "rep_customer_of": [
+   "wbc"
+  ],
+  "solicitor": false,
+  "paying_expenses": true,
+  "not_adns": true,
+  "multiple_claimants": false,
+  "non_english": false,
+  "dispute": false,
+  "holdings": [
+   {
+    "inst": "anz",
+    "product": "Savings account",
+    "sole": true,
+    "balance": 64000
+   },
+   {
+    "inst": "wbc",
+    "product": "Home loan",
+    "sole": true,
+    "balance": 0,
+    "secured_loan": true
+   },
+   {
+    "inst": "nab",
+    "product": "Savings account",
+    "sole": true,
+    "balance": 5200
+   },
+   {
+    "inst": "aware",
+    "product": "Super account"
+   }
+  ]
+ },
+ {
+  "id": "e4",
+  "label": "James O'Brien, QLD, two claimants",
+  "deceased": "James O'Brien",
+  "date_of_death": "2026-09-29",
+  "state": "QLD",
+  "has_will": true,
+  "claim_as": "child",
+  "representative": "Siobhan O'Brien",
+  "rep_customer_of": [],
+  "solicitor": false,
+  "paying_expenses": true,
+  "not_adns": false,
+  "multiple_claimants": true,
+  "non_english": false,
+  "dispute": false,
+  "holdings": [
+   {
+    "inst": "nab",
+    "product": "Savings account",
+    "sole": true,
+    "balance": 95000
+   },
+   {
+    "inst": "nab",
+    "product": "Joint term deposit",
+    "sole": false,
+    "balance": 20000
+   },
+   {
+    "inst": "cba",
+    "product": "Home loan",
+    "sole": true,
+    "balance": 0,
+    "secured_loan": true
+   },
+   {
+    "inst": "cfs",
+    "product": "Super account"
+   }
+  ]
+ },
+ {
+  "id": "e5",
+  "label": "Lina Haddad, SA, joint account",
+  "deceased": "Lina Haddad",
+  "date_of_death": "2026-11-11",
+  "state": "SA",
+  "has_will": true,
+  "claim_as": "executor",
+  "representative": "Omar Haddad",
+  "rep_customer_of": [
+   "wbc"
+  ],
+  "solicitor": false,
+  "paying_expenses": false,
+  "not_adns": false,
+  "multiple_claimants": false,
+  "non_english": false,
+  "dispute": false,
+  "holdings": [
+   {
+    "inst": "wbc",
+    "product": "Joint savings account",
+    "sole": false,
+    "balance": 150000
+   },
+   {
+    "inst": "wbc",
+    "product": "Everyday account",
+    "sole": true,
+    "balance": 30000
+   },
+   {
+    "inst": "asuper",
+    "product": "Super account"
+   },
+   {
+    "inst": "uni",
+    "product": "Super account"
+   },
+   {
+    "inst": "tal",
+    "product": "Life insurance policy"
+   }
+  ]
+ }
+]

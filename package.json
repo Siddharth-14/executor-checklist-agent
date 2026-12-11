@@ -1,0 +1,10 @@
+{
+  "name": "executor-checklist-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "python3 scripts/rules_source.py",
+    "test": "node tests/merge.test.mjs",
+    "start": "python3 -m http.server 8000 --directory site"
+  }
+}

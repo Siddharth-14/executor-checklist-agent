@@ -1,0 +1,899 @@
+{
+ "fetched": "2026-12-11",
+ "sources": [
+  {
+   "id": "wbc",
+   "name": "Westpac",
+   "type": "Bank",
+   "url": "https://www.westpac.com.au/help/lifemoments/managing-unplanned-moments/deceased-estates/deceased-estates-checklist",
+   "title": "Support when someone passes away | Westpac",
+   "fetched": "2026-12-11"
+  },
+  {
+   "id": "anz",
+   "name": "ANZ",
+   "type": "Bank",
+   "url": "https://www.anz.com.au/personal/bank-accounts/your-account/deceased-estates/",
+   "title": "Bereavement Services | ANZ",
+   "fetched": "2026-12-11"
+  },
+  {
+   "id": "cba",
+   "name": "CommBank",
+   "type": "Bank",
+   "url": "https://www.commbank.com.au/personal/accounts/managing-your-accounts/deceased-estates.html",
+   "title": "Deceased Estate & Settlement Support When Losing a Loved One",
+   "fetched": "2026-12-11"
+  },
+  {
+   "id": "nab",
+   "name": "NAB",
+   "type": "Bank",
+   "url": "https://www.nab.com.au/help-support/losing-loved-ones/steps-after-notification",
+   "title": "Steps after notification | NAB",
+   "fetched": "2026-12-11"
+  },
+  {
+   "id": "asuper",
+   "name": "AustralianSuper",
+   "type": "Super fund",
+   "url": "https://www.australiansuper.com/insurance/super-death-benefit",
+   "title": "Super Death Benefit | AustralianSuper",
+   "fetched": "2026-12-11"
+  },
+  {
+   "id": "uni",
+   "name": "UniSuper",
+   "type": "Super fund",
+   "url": "https://unisuper.com.au/insurance/make-a-claim",
+   "title": "How to make an insurance claim | UniSuper",
+   "fetched": "2026-12-11"
+  },
+  {
+   "id": "aware",
+   "name": "Aware Super",
+   "type": "Super fund",
+   "url": "https://aware.com.au/member/learn/how-to/make-a-death-claim",
+   "title": "Superannuation Death Benefit Claim | Aware Super",
+   "fetched": "2026-12-11"
+  },
+  {
+   "id": "cfs",
+   "name": "Colonial First State",
+   "type": "Super fund",
+   "url": "https://www.cfs.com.au/super/claim-death-benefit",
+   "title": "How to Claim a Death Benefit | CFS",
+   "fetched": "2026-12-11"
+  },
+  {
+   "id": "tal",
+   "name": "TAL",
+   "type": "Life insurer",
+   "url": "https://tal.com.au/claims",
+   "title": "A Guide To Life Insurance Claims | TAL",
+   "fetched": "2026-12-11"
+  }
+ ],
+ "docs": {
+  "death_certificate": "Death certificate (or other proof of death)",
+  "will": "Will",
+  "grant": "Grant of Probate or Letters of Administration",
+  "will_or_grant": "Will, Probate or Letters of Administration (any one)",
+  "rep_id": "ID of the executor or claimant",
+  "deceased_id": "ID or proof of age of the person who died",
+  "beneficiary_id": "ID of each beneficiary",
+  "relationship_proof": "Proof of relationship (marriage or birth certificate)",
+  "member_details": "Member details (name, dates, last address, member number)",
+  "invoices": "Funeral and expense invoices or receipts",
+  "solicitor_letter": "Solicitor's letter of engagement",
+  "translation": "Accredited English translation",
+  "medical_records": "Medical evidence (doctor's report, coroner's report, Medicare records)",
+  "form": "Institution's own form"
+ },
+ "rules": [
+  {
+   "id": "wbc-01",
+   "inst": "wbc",
+   "doc": "form",
+   "kind": "always",
+   "quote": "Completed and physically signed Deceased Customer Notification & Estate Form (PDF 388KB)",
+   "when": {},
+   "certified": false,
+   "form": "Deceased Customer Notification & Estate Form",
+   "note": null
+  },
+  {
+   "id": "wbc-02",
+   "inst": "wbc",
+   "doc": "death_certificate",
+   "kind": "always",
+   "quote": "Proof of Death – certified copy of any one:",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": "A death certificate is one of several accepted proofs."
+  },
+  {
+   "id": "wbc-03",
+   "inst": "wbc",
+   "doc": "rep_id",
+   "kind": "always",
+   "quote": "1 Primary Photographic ID (like an Australian Passport)",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": "Or one primary non-photo ID plus one secondary ID."
+  },
+  {
+   "id": "wbc-04",
+   "inst": "wbc",
+   "doc": "will",
+   "kind": "if",
+   "quote": "Certified copy of the Will (if there's one)",
+   "when": {
+    "has_will": true
+   },
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "wbc-05",
+   "inst": "wbc",
+   "doc": "grant",
+   "kind": "if",
+   "quote": "At least $100,000. Or with a secured loan. Or you want to open an Estate of the Late trust account",
+   "when": {
+    "any": [
+     {
+      "sole_gte": 100000
+     },
+     {
+      "secured_loan": true
+     }
+    ]
+   },
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "wbc-06",
+   "inst": "wbc",
+   "doc": "grant",
+   "kind": "may",
+   "quote": "Some accounts may still require Probate or Letters of Administration",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "wbc-07",
+   "inst": "wbc",
+   "doc": "form",
+   "kind": "if",
+   "quote": "Completed and physically signed Deceased Estate Instructions & Expense Payment Form (PDF 327KB)",
+   "when": {
+    "paying_expenses": true
+   },
+   "certified": false,
+   "form": "Deceased Estate Instructions & Expense Payment Form",
+   "note": null
+  },
+  {
+   "id": "wbc-08",
+   "inst": "wbc",
+   "doc": "invoices",
+   "kind": "if",
+   "quote": "Required: A copy of the invoice",
+   "when": {
+    "paying_expenses": true
+   },
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "wbc-09",
+   "inst": "wbc",
+   "doc": "solicitor_letter",
+   "kind": "if",
+   "quote": "Solicitor's letter confirming they've been engaged to act on your behalf.",
+   "when": {
+    "solicitor": true
+   },
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "wbc-10",
+   "inst": "wbc",
+   "doc": "translation",
+   "kind": "if",
+   "quote": "If any document is written in a language other than English, you must provide an English translation prepared by an accredited translator.",
+   "when": {
+    "non_english": true
+   },
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "anz-01",
+   "inst": "anz",
+   "doc": "death_certificate",
+   "kind": "always",
+   "quote": "Certified copy of the original Death Certificate",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "anz-02",
+   "inst": "anz",
+   "doc": "will",
+   "kind": "if",
+   "quote": "Certified copy of the original Will (if available)",
+   "when": {
+    "has_will": true
+   },
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "anz-03",
+   "inst": "anz",
+   "doc": "form",
+   "kind": "always",
+   "quote": "Completed Estate Funds Release and Indemnity form which ANZ requires to release funds",
+   "when": {},
+   "certified": false,
+   "form": "Estate Funds Release and Indemnity form",
+   "note": null
+  },
+  {
+   "id": "anz-04",
+   "inst": "anz",
+   "doc": "grant",
+   "kind": "if",
+   "quote": "We generally require this if the total value of Estate funds (in solely owned accounts) held with ANZ is $100,000 or more",
+   "when": {
+    "sole_gte": 100000
+   },
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "anz-05",
+   "inst": "anz",
+   "doc": "grant",
+   "kind": "may",
+   "quote": "In some circumstances, we may also require Letters of Administration for Estates below this amount.",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "anz-06",
+   "inst": "anz",
+   "doc": "rep_id",
+   "kind": "if",
+   "quote": "Each Authorised Estate Representative who isn't an ANZ customer will need to complete our",
+   "when": {
+    "rep_not_customer": true
+   },
+   "certified": true,
+   "form": null,
+   "note": "ANZ's identification form, in branch or by post with certified ID."
+  },
+  {
+   "id": "cba-01",
+   "inst": "cba",
+   "doc": "death_certificate",
+   "kind": "always",
+   "quote": "Certified copy of the Death Certificate",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "cba-02",
+   "inst": "cba",
+   "doc": "will",
+   "kind": "if",
+   "quote": "Certified copy of the Will",
+   "when": {
+    "has_will": true
+   },
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "cba-03",
+   "inst": "cba",
+   "doc": "grant",
+   "kind": "if",
+   "quote": "is more than $100,000 or to discharge a solely held CommBank home loan",
+   "when": {
+    "any": [
+     {
+      "sole_gt": 100000
+     },
+     {
+      "secured_loan": true
+     }
+    ]
+   },
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "cba-04",
+   "inst": "cba",
+   "doc": "grant",
+   "kind": "may",
+   "quote": "or we have asked you to obtain it",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "cba-05",
+   "inst": "cba",
+   "doc": "rep_id",
+   "kind": "always",
+   "quote": "The person requesting must be identified",
+   "when": {},
+   "certified": null,
+   "form": null,
+   "note": "CommBank account number, ID in branch, or certified ID by post."
+  },
+  {
+   "id": "cba-06",
+   "inst": "cba",
+   "doc": "form",
+   "kind": "always",
+   "quote": "We'll typically require the below form to release funds and close accounts",
+   "when": {},
+   "certified": false,
+   "form": "CommBank release-of-funds form",
+   "note": null
+  },
+  {
+   "id": "cba-07",
+   "inst": "cba",
+   "doc": "invoices",
+   "kind": "if",
+   "quote": "we need to see relevant invoices or receipts",
+   "when": {
+    "paying_expenses": true
+   },
+   "certified": false,
+   "form": null,
+   "note": "Invoices and receipts don't need to be certified."
+  },
+  {
+   "id": "cba-08",
+   "inst": "cba",
+   "doc": "solicitor_letter",
+   "kind": "if",
+   "quote": "ask them to provide us with a letter of representation, stating that they act for the estate.",
+   "when": {
+    "solicitor": true
+   },
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "nab-01",
+   "inst": "nab",
+   "doc": "form",
+   "kind": "always",
+   "quote": "Completed and signed Closing NAB accounts and releasing funds for a Deceased Estate form (PDF, 92KB)",
+   "when": {},
+   "certified": false,
+   "form": "Closing NAB accounts and releasing funds for a Deceased Estate form",
+   "note": null
+  },
+  {
+   "id": "nab-02",
+   "inst": "nab",
+   "doc": "rep_id",
+   "kind": "always",
+   "quote": "Proof of identity for all Legal Personal Representatives: Government-issued photo ID such as a Driver Licence or passport",
+   "when": {},
+   "certified": null,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "nab-03",
+   "inst": "nab",
+   "doc": "death_certificate",
+   "kind": "if",
+   "quote": "Proof of death if notification wasn’t via the Australian Death Notification Service (ADNS)",
+   "when": {
+    "not_adns": true
+   },
+   "certified": null,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "nab-04",
+   "inst": "nab",
+   "doc": "will",
+   "kind": "if",
+   "quote": "Either a Will (if applicable) or if there’s no Will, Next of Kin proof of relationship",
+   "when": {
+    "has_will": true
+   },
+   "certified": null,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "nab-05",
+   "inst": "nab",
+   "doc": "relationship_proof",
+   "kind": "if",
+   "quote": "Either a Will (if applicable) or if there’s no Will, Next of Kin proof of relationship",
+   "when": {
+    "has_will": false
+   },
+   "certified": null,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "nab-06",
+   "inst": "nab",
+   "doc": "relationship_proof",
+   "kind": "may",
+   "quote": "we may ask for other evidence such as marriage or birth certificate or proof of a de-facto relationship",
+   "when": {},
+   "certified": null,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "nab-07",
+   "inst": "nab",
+   "doc": "grant",
+   "kind": "if",
+   "quote": "the total value of accounts in credit held with us is $100,000 or more",
+   "when": {
+    "all_gte": 100000
+   },
+   "certified": null,
+   "form": null,
+   "note": "NAB counts all accounts in credit, not only solely held ones."
+  },
+  {
+   "id": "nab-08",
+   "inst": "nab",
+   "doc": "grant",
+   "kind": "if",
+   "quote": "we have received other claims to the estate, or there’s an indication of a dispute in respect of the estate",
+   "when": {
+    "dispute": true
+   },
+   "certified": null,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "nab-09",
+   "inst": "nab",
+   "doc": "invoices",
+   "kind": "if",
+   "quote": "Receiving proof of invoice or receipt for permissible expenses",
+   "when": {
+    "paying_expenses": true
+   },
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "asuper-01",
+   "inst": "asuper",
+   "doc": "member_details",
+   "kind": "always",
+   "quote": "The deceased member’s AustralianSuper member number",
+   "when": {},
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "asuper-02",
+   "inst": "asuper",
+   "doc": "member_details",
+   "kind": "always",
+   "quote": "The deceased member's full name and date of death",
+   "when": {},
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "asuper-03",
+   "inst": "asuper",
+   "doc": "member_details",
+   "kind": "always",
+   "quote": "The last known residential address of the deceased member",
+   "when": {},
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "asuper-04",
+   "inst": "asuper",
+   "doc": "form",
+   "kind": "always",
+   "quote": "The pack will include an application form for completion",
+   "when": {},
+   "certified": false,
+   "form": "Death benefit application form (sent in the claim pack)",
+   "note": "The public page doesn't list documents. They come in the claim pack."
+  },
+  {
+   "id": "uni-01",
+   "inst": "uni",
+   "doc": "form",
+   "kind": "always",
+   "quote": "you can complete the online Death claim notification form",
+   "when": {},
+   "certified": false,
+   "form": "Death claim notification form (online)",
+   "note": null
+  },
+  {
+   "id": "uni-02",
+   "inst": "uni",
+   "doc": "death_certificate",
+   "kind": "may",
+   "quote": "a certified copy of the death certificate",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "uni-03",
+   "inst": "uni",
+   "doc": "deceased_id",
+   "kind": "may",
+   "quote": "a certified copy of the deceased member’s proof of identify documents",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "uni-04",
+   "inst": "uni",
+   "doc": "form",
+   "kind": "may",
+   "quote": "a completed Statement of dependants form.",
+   "when": {},
+   "certified": false,
+   "form": "Statement of dependants form",
+   "note": null
+  },
+  {
+   "id": "uni-05",
+   "inst": "uni",
+   "doc": "relationship_proof",
+   "kind": "may",
+   "quote": "We may ask about your relationship to the deceased member.",
+   "when": {},
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "uni-06",
+   "inst": "uni",
+   "doc": "beneficiary_id",
+   "kind": "always",
+   "quote": "we’ll request payment instructions and certified proof of identity from the relevant beneficiaries.",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": "Asked for at payment, after the claim is approved."
+  },
+  {
+   "id": "aware-01",
+   "inst": "aware",
+   "doc": "member_details",
+   "kind": "always",
+   "quote": "When you notify us, we will need some of the member’s details such as:",
+   "when": {},
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "aware-02",
+   "inst": "aware",
+   "doc": "form",
+   "kind": "always",
+   "quote": "Your Case Manager will send you a claim pack and advise what documents you will need to complete.",
+   "when": {},
+   "certified": false,
+   "form": "Claim pack from your case manager",
+   "note": "The public page doesn't list documents. They come in the claim pack."
+  },
+  {
+   "id": "aware-03",
+   "inst": "aware",
+   "doc": "rep_id",
+   "kind": "if",
+   "quote": "If more than one person is making a claim, each person must complete and return their own documents.",
+   "when": {
+    "multiple_claimants": true
+   },
+   "certified": false,
+   "form": null,
+   "note": "Each claimant sends their own set."
+  },
+  {
+   "id": "cfs-01",
+   "inst": "cfs",
+   "doc": "death_certificate",
+   "kind": "always",
+   "quote": "Death certificate (certified copy)",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "cfs-02",
+   "inst": "cfs",
+   "doc": "deceased_id",
+   "kind": "always",
+   "quote": "Photo ID of the deceased (certified copy)",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "cfs-03",
+   "inst": "cfs",
+   "doc": "rep_id",
+   "kind": "always",
+   "quote": "Photo ID for each claimant (certified copy)",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "cfs-04",
+   "inst": "cfs",
+   "doc": "form",
+   "kind": "always",
+   "quote": "CFS Death Benefit Claim Form",
+   "when": {},
+   "certified": false,
+   "form": "CFS Death Benefit Claim Form",
+   "note": null
+  },
+  {
+   "id": "cfs-05",
+   "inst": "cfs",
+   "doc": "form",
+   "kind": "if",
+   "quote": "Authority to Release Information form",
+   "when": {
+    "insurance": true
+   },
+   "certified": false,
+   "form": "Authority to Release Information form",
+   "note": null
+  },
+  {
+   "id": "cfs-06",
+   "inst": "cfs",
+   "doc": "grant",
+   "kind": "if",
+   "quote": "Grant of Probate or Letters of Administration",
+   "when": {
+    "claim_as": [
+     "executor"
+    ]
+   },
+   "certified": null,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "cfs-07",
+   "inst": "cfs",
+   "doc": "will",
+   "kind": "may",
+   "quote": "Will (certified copy)",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": "The page says \"where applicable\" without saying when."
+  },
+  {
+   "id": "cfs-08",
+   "inst": "cfs",
+   "doc": "relationship_proof",
+   "kind": "if",
+   "quote": "Marriage or birth certificate",
+   "when": {
+    "claim_as": [
+     "spouse",
+     "child"
+    ]
+   },
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "tal-01",
+   "inst": "tal",
+   "doc": "deceased_id",
+   "kind": "always",
+   "quote": "Proof of their age, such as a certified copy of their birth certificate, driver's licence or passport",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "tal-02",
+   "inst": "tal",
+   "doc": "will_or_grant",
+   "kind": "always",
+   "quote": "A copy of the Will, Probate or Letters of Administration to make sure the claim payments reach the correct beneficiary",
+   "when": {},
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "tal-03",
+   "inst": "tal",
+   "doc": "beneficiary_id",
+   "kind": "always",
+   "quote": "Proof of age and identity of the beneficiaries or Policy Owner.",
+   "when": {},
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "tal-04",
+   "inst": "tal",
+   "doc": "death_certificate",
+   "kind": "may",
+   "quote": "A certified copy of the death certificate;",
+   "when": {},
+   "certified": true,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "tal-05",
+   "inst": "tal",
+   "doc": "medical_records",
+   "kind": "may",
+   "quote": "A medical report from their treating doctor or specialist;",
+   "when": {},
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "tal-06",
+   "inst": "tal",
+   "doc": "medical_records",
+   "kind": "may",
+   "quote": "A coroner's report; and",
+   "when": {},
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "tal-07",
+   "inst": "tal",
+   "doc": "medical_records",
+   "kind": "may",
+   "quote": "A Medicare History Report.",
+   "when": {},
+   "certified": false,
+   "form": null,
+   "note": null
+  },
+  {
+   "id": "tal-08",
+   "inst": "tal",
+   "doc": "form",
+   "kind": "may",
+   "quote": "A signed Medicare or Pharmaceutical Benefits Scheme (PBS) request form;",
+   "when": {},
+   "certified": false,
+   "form": "Medicare or PBS request form",
+   "note": null
+  }
+ ],
+ "notes": {
+  "wbc": [
+   "Please send the Form and only certified copies of documents to:"
+  ],
+  "anz": [
+   "In some states (ACT, NT, TAS, and WA), it's a requirement for these documents to be certified.",
+   "As each Estate is unique, we may need additional items to those listed above."
+  ],
+  "asuper": [
+   "Sometimes, we may need additional information depending on the claim and the beneficiaries involved."
+  ],
+  "cba": [
+   "invoices and receipts don't need to be certified."
+  ],
+  "nab": [
+   "For all estates, we’ll need the original documents or certified copies"
+  ],
+  "cfs": [
+   "the certification must include the certifier's name, title and registration number (where applicable)"
+  ]
+ },
+ "findings": [
+  {
+   "title": "Three ways to count $100,000",
+   "text": "ANZ and Westpac ask for a grant at $100,000 or more in solely held accounts. CommBank says more than $100,000. NAB counts every account in credit, joint ones included.",
+   "rules": [
+    "anz-04",
+    "wbc-05",
+    "cba-03",
+    "nab-07"
+   ]
+  },
+  {
+   "title": "Two super funds keep the list in the claim pack",
+   "text": "AustralianSuper and Aware Super name the details they need to start, but the documents only arrive in a claim pack from a case manager.",
+   "rules": [
+    "asuper-04",
+    "aware-02"
+   ]
+  },
+  {
+   "title": "\"May\" hides most of the list",
+   "text": "UniSuper and TAL put most documents behind \"may\". An executor can't tell which ones will be asked for until the fund replies.",
+   "rules": [
+    "uni-02",
+    "uni-03",
+    "tal-04"
+   ]
+  },
+  {
+   "title": "Certified or not depends on the state at ANZ",
+   "text": "ANZ asks for certified copies on one line, then says certification is a requirement only in ACT, NT, TAS and WA.",
+   "rules": [
+    "anz-01"
+   ]
+  }
+ ]
+}

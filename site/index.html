@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executor checklist: one list for every bank, super fund and insurer</title>
+<meta name="description" content="Pick an Australian estate and see one merged checklist of the documents each bank, super fund and insurer asks for, with a source on every line.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Demo · synthetic estates · public pages only</p>
+    <h1>One checklist for every institution after a death</h1>
+    <p class="lede">Each bank, super fund and insurer publishes its own list. This merges them for one estate, shows which rules actually apply, and links every line to the page it came from.</p>
+    <nav class="tabs" aria-label="Views">
+      <a href="#sample" data-view="sample">Sample estate</a>
+      <a href="#build" data-view="build">Build your own</a>
+      <a href="#review" data-view="review">Check the rules</a>
+      <a href="#sources" data-view="sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section id="view-sample" class="view" hidden>
+    <label class="field inline">
+      <span>Estate</span>
+      <select id="estate-pick"></select>
+    </label>
+    <div id="sample-out"></div>
+  </section>
+
+  <section id="view-build" class="view" hidden>
+    <form id="build-form" class="panel" autocomplete="off">
+      <h2>Describe the estate</h2>
+      <div class="grid">
+        <label class="field"><span>Person who died</span><input name="deceased" value="Alex Morgan"></label>
+        <label class="field"><span>Date of death</span><input type="date" name="date_of_death" value="2026-11-30"></label>
+        <label class="field"><span>State or territory</span>
+          <select name="state"><option>NSW</option><option>VIC</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select></label>
+        <label class="field"><span>Who is claiming</span>
+          <select name="claim_as"><option value="executor">Executor</option><option value="spouse">Spouse</option><option value="child">Child</option></select></label>
+        <label class="field"><span>Your name (for the notices)</span><input name="representative" value="Sam Morgan"></label>
+      </div>
+      <fieldset class="checks">
+        <legend>About the estate</legend>
+        <label><input type="checkbox" name="has_will" checked> There is a will</label>
+        <label><input type="checkbox" name="paying_expenses" checked> Paying the funeral from these accounts</label>
+        <label><input type="checkbox" name="solicitor"> A solicitor is engaged</label>
+        <label><input type="checkbox" name="not_adns"> Death not notified through ADNS</label>
+        <label><input type="checkbox" name="multiple_claimants"> More than one person is claiming</label>
+        <label><input type="checkbox" name="dispute"> Someone disputes the estate</label>
+        <label><input type="checkbox" name="non_english"> A document isn't in English</label>
+      </fieldset>
+      <h3>Where the money is</h3>
+      <p class="hint">Balances are solely held unless you add a joint amount. Joint accounts usually pass to the other holder.</p>
+      <div id="inst-rows" class="inst-rows"></div>
+    </form>
+    <div id="build-out" aria-live="polite"></div>
+  </section>
+
+  <section id="view-review" class="view" hidden>
+    <div class="panel">
+      <h2>How well it reads the rules</h2>
+      <p>Every rule below was pulled from a public page by Claude when the demo was built. None has been checked by a person yet. Mark each one right or wrong and the numbers update. Your marks stay in this browser until you export them.</p>
+      <div id="review-stats" class="stats"></div>
+      <div class="row-actions">
+        <button type="button" id="export-labels" class="btn">Export my marks</button>
+        <label class="btn ghost file">Import marks<input type="file" id="import-labels" accept="application/json"></label>
+        <button type="button" id="reset-labels" class="btn ghost">Clear marks</button>
+      </div>
+    </div>
+    <label class="field inline"><span>Show</span>
+      <select id="review-filter"><option value="all">All rules</option><option value="todo">Not checked yet</option><option value="wrong">Marked wrong</option></select></label>
+    <div id="review-list"></div>
+  </section>
+
+  <section id="view-sources" class="view" hidden>
+    <div class="panel">
+      <h2>Where the pages disagree</h2>
+      <div id="findings"></div>
+    </div>
+    <div class="panel">
+      <h2>Sources</h2>
+      <div id="source-list"></div>
+      <h3>How this was built</h3>
+      <ul class="plain">
+        <li>Each page was read once on the date shown. The exact sentence behind every rule is kept with the rule.</li>
+        <li>Claude chose which sentence became which rule, and whether it applies always, only under a stated condition, or "may". That step hasn't been checked by a person yet. The <a href="#review">Check the rules</a> tab is where that happens.</li>
+        <li>The checklist itself is plain code with no AI call, so the same estate always gives the same list.</li>
+        <li>Super funds and insurers often send the full list only in a claim pack. Those pages are thinner, and the demo says so.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Built from public pages read on 11 Dec 2026. The estates are made up. This is a demo, not legal or financial advice: always follow what each institution tells you directly.</p>
+    <p><a href="https://github.com/Siddharth-14/executor-checklist-agent">Code on GitHub</a></p>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
