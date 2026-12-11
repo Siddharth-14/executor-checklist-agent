@@ -67,7 +67,7 @@ function renderResult(r, el) {
   </div>` : ""}
   <div class="panel">
     <h2>Certified copies to prepare</h2>
-    <p class="hint">One copy for each institution that asks. Westpac asks for certified copies only, not originals.</p>
+    <p class="hint">One copy for each institution that asks.${r.institutions.some((i) => i.id === "wbc") ? " Westpac asks for certified copies only, not originals." : ""}</p>
     <ul class="copies">${r.copies.map((c) => `<li><span class="n">${c.count}</span><span>${esc(c.label)}<small>${c.count ? "For " + c.at.map(esc).join(", ") : "None needed yet"}${c.extra ? `. ${c.extra} more if ${c.maybeAt.map(esc).join(", ")} ask${c.extra === 1 ? "s" : ""}` : ""}</small></span></li>`).join("")}</ul>
   </div>
   <div class="panel">
