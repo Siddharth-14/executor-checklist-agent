@@ -33,6 +33,7 @@ t("e3: NAB asks for proof of death when ADNS wasn't used", () => assert.ok(lines
 t("e4: NAB counts the joint deposit too ($115,000)", () => assert.ok(lines(byId.e4, "grant").includes("nab")));
 t("e4: CommBank needs a grant to discharge the home loan", () => assert.ok(lines(byId.e4, "grant").includes("cba")));
 t("e5: Westpac ignores the joint account ($30,000 sole)", () => assert.ok(!lines(byId.e5, "grant").includes("wbc")));
+t("no will: a will is never listed, even as may", () => { const e = { ...estates[1], has_will: false }; const r = merge(e, data); assert.ok(!r.needed.concat(r.maybe).some((d) => d.doc === "will")); });
 t("rules: every rule points at a known source and document", () => {
   const ids = new Set(data.sources.map((s) => s.id));
   for (const r of data.rules) { assert.ok(ids.has(r.inst), r.id); assert.ok(r.doc in data.docs, r.id); assert.ok(["always", "if", "may"].includes(r.kind), r.id); }

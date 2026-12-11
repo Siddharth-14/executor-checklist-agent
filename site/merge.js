@@ -76,7 +76,7 @@ export function merge(estate, data) {
       if (r.doc === "form") forms.push({ rule: r, reason });
       else if (!haveDocs.has(r.doc)) { add(needed, r, reason); haveDocs.add(r.doc); }
     }
-    for (const r of rules.filter((r) => r.kind === "may")) {
+    for (const r of rules.filter((r) => r.kind === "may" && !(r.doc === "will" && !c.has_will))) {
       if (r.doc === "form") maybeForms.push({ rule: r });
       else if (!haveDocs.has(r.doc)) { add(maybe, r, ""); haveDocs.add(r.doc); }
     }

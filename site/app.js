@@ -118,28 +118,28 @@ function initBuild() {
     </div>`;
   }).join("");
   // sensible starting point
-  const f = $("#build-form");
-  f.use_wbc.checked = true; f.sole_wbc.value = 85000; f.use_anz.checked = true; f.sole_anz.value = 120000; f.use_cfs.checked = true; f.ins_cfs.checked = true;
+  const f = $("#build-form"), F = (n) => f.elements.namedItem(n);
+  F("use_wbc").checked = true; F("sole_wbc").value = 85000; F("use_anz").checked = true; F("sole_anz").value = 120000; F("use_cfs").checked = true; F("ins_cfs").checked = true;
   const run = () => {
-    rows.querySelectorAll(".inst-row").forEach((r) => r.classList.toggle("off", !f["use_" + r.dataset.inst].checked));
+    rows.querySelectorAll(".inst-row").forEach((r) => r.classList.toggle("off", !F("use_" + r.dataset.inst).checked));
     const holdings = [], cust = [];
     for (const s of DATA.sources) {
-      if (!f["use_" + s.id].checked) continue;
+      if (!F("use_" + s.id).checked) continue;
       if (s.type === "Bank") {
-        const sole = +f["sole_" + s.id].value || 0, joint = +f["joint_" + s.id].value || 0, loan = f["loan_" + s.id].checked;
-        if (f["cust_" + s.id].checked) cust.push(s.id);
+        const sole = +F("sole_" + s.id).value || 0, joint = +F("joint_" + s.id).value || 0, loan = F("loan_" + s.id).checked;
+        if (F("cust_" + s.id).checked) cust.push(s.id);
         if (sole || !joint) holdings.push({ inst: s.id, product: "Account", sole: true, balance: sole });
         if (joint) holdings.push({ inst: s.id, product: "Joint account", sole: false, balance: joint });
         if (loan) holdings.push({ inst: s.id, product: "Home loan", sole: true, balance: 0, secured_loan: true });
-      } else if (s.type === "Super fund") holdings.push({ inst: s.id, product: f["ins_" + s.id].checked ? "Super account with insurance" : "Super account", insurance: f["ins_" + s.id].checked });
+      } else if (s.type === "Super fund") holdings.push({ inst: s.id, product: F("ins_" + s.id).checked ? "Super account with insurance" : "Super account", insurance: F("ins_" + s.id).checked });
       else holdings.push({ inst: s.id, product: "Life insurance policy" });
     }
     const out = $("#build-out");
     if (!holdings.length) { out.innerHTML = '<div class="panel"><p>Tick at least one institution above.</p></div>'; return; }
     const est = {
-      deceased: f.deceased.value.trim() || "the person who died", date_of_death: f.date_of_death.value || "2026-11-30", state: f.state.value, claim_as: f.claim_as.value,
-      representative: f.representative.value.trim() || "Your name", rep_customer_of: cust, holdings,
-      ...Object.fromEntries(["has_will", "paying_expenses", "solicitor", "not_adns", "multiple_claimants", "dispute", "non_english"].map((k) => [k, f[k].checked])),
+      deceased: F("deceased").value.trim() || "the person who died", date_of_death: F("date_of_death").value || "2026-11-30", state: F("state").value, claim_as: F("claim_as").value,
+      representative: F("representative").value.trim() || "Your name", rep_customer_of: cust, holdings,
+      ...Object.fromEntries(["has_will", "paying_expenses", "solicitor", "not_adns", "multiple_claimants", "dispute", "non_english"].map((k) => [k, F(k).checked])),
     };
     renderResult(merge(est, DATA), out);
   };
