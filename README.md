@@ -44,4 +44,4 @@ There is no AI call at runtime and no API key anywhere. The same estate always g
 - Nine institutions only. No NZ, no tax, no probate court steps.
 - Synthetic estates. Not legal or financial advice.
 
-VIDEO: none yet
+VIDEO: [video/demo.mp4](video/demo.mp4), 54 seconds, captions burned in, no sound. It's built from screenshots of the live site with `scripts/make_demo_video.py`. For a true screen recording of the same steps, run `scripts/record_demo.py` on your own computer.
