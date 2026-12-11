@@ -30,7 +30,7 @@ function srcLink(l) {
 }
 
 function docBlock(d, may) {
-  const items = d.lines.map((l) => `<li><span class="who">${esc(l.name)}</span>: ${esc(HOW(l.rule.certified))}${l.reason ? ` <span class="why">because ${esc(l.reason)}</span>` : ""}${l.rule.note ? `. ${esc(l.rule.note)}` : ""}${srcLink(l)}</li>`).join("");
+  const items = d.lines.map((l) => `<li><span class="who">${esc(l.name)}</span>: ${esc(d.doc === "member_details" ? "details to give" : HOW(l.rule.certified))}${l.reason ? ` <span class="why">because ${esc(l.reason)}</span>` : ""}${l.rule.note ? `. ${esc(l.rule.note)}` : ""}${srcLink(l)}</li>`).join("");
   const n = d.lines.length;
   return `<div class="doc"><h4>${esc(d.label)} <span class="pill${may ? " may" : ""}">${may ? "may be asked" : n === 1 ? "1 institution" : n + " institutions"}</span></h4><ul class="asks">${items}</ul></div>`;
 }
@@ -67,7 +67,7 @@ function renderResult(r, el) {
   </div>` : ""}
   <div class="panel">
     <h2>Certified copies to prepare</h2>
-    <p class="hint">Westpac asks for certified copies only, never originals. One copy per institution that asks.</p>
+    <p class="hint">One copy for each institution that asks. Westpac asks for certified copies only, not originals.</p>
     <ul class="copies">${r.copies.map((c) => `<li><span class="n">${c.count}</span><span>${esc(c.label)}<small>${c.count ? "For " + c.at.map(esc).join(", ") : "None needed yet"}${c.extra ? `. ${c.extra} more if ${c.maybeAt.map(esc).join(", ")} ask${c.extra === 1 ? "s" : ""}` : ""}</small></span></li>`).join("")}</ul>
   </div>
   <div class="panel">

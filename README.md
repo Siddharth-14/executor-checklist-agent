@@ -1,6 +1,6 @@
 # executor-checklist-agent
 
-**Live demo:** LIVE_URL
+**Live demo:** https://executorchecklistagent.netlify.app/
 
 When someone dies in Australia, the executor has to notify every bank, super fund and insurer the person used. Each one publishes its own list of documents, its own forms and its own rule for when a grant of probate is needed. Safewill's A$15M Series C (Nov 2026) is partly aimed at automating this paperwork, and ASIC's 2026 reviews of super death-benefit handling (26-116MR, 26-265MR) show how slow it still is.
 
